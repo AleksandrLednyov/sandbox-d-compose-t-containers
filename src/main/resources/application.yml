@@ -1,0 +1,22 @@
+spring:
+  sql:
+    init:
+      mode: always
+  docker:
+    compose:
+      enabled: false
+      profiles:
+        active: pg_15
+      lifecycle-management: start_only
+      start:
+        log-level: info
+        command: up
+      stop:
+        timeout: 10s
+        command: stop
+      readiness:
+        timeout: 2m
+        tcp:
+          connect-timeout: 200ms
+          read-timeout: 200ms
+        wait: only_if_started
